@@ -1,0 +1,22 @@
+[project]
+name = "3a16"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "DoussRim", email = "rim.douss@esprit.tn" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "django==5.2",
+]
+
+[project.scripts]
+3a16 = "_3a16:main"
+
+[tool.uv.build-backend]
+module-name = "_3a16"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"

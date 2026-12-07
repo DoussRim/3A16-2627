@@ -1,0 +1,7 @@
+<h1>Lides des RDV</h1>
+{%for a in liste%}
+ <ul>
+    <li>Reason: {{a.reason}}</li>
+    <li>Created at: {{a.created_at |date}}</li>
+ </ul>
+{%endfor%}

@@ -52,6 +52,6 @@ class Appointment(models.Model):
         verbose_name="demandeur",
     )
     def __str__(self):
-        return "le RDV est "+self.reason+" son statut est :"+self.status
+         return "le RDV est "+self.reason+" son statut est :"+self.status
     
     

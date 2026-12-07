@@ -1,0 +1,18 @@
+<h1>Les status est: {{stat}}</h1>
+<table>
+    <tr>
+        <th>Date et Heure</th>
+        <th>Médecin</th>
+        <th>Patient</th>
+        <th>Status</th>
+        <th>Motif</th>
+    </tr>
+    {%for a in app%}
+    <tr>
+        <td>{{a.appointment_date}}</td>
+        <td> {{a.doctor}}</td>
+        <td> {{a.patient}}</td>
+        <td> {{a.reason}}</td>
+    </tr>
+    {%endfor%}
+</table>

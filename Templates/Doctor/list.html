@@ -1,0 +1,21 @@
+<h1>List of doctors</h1>
+<table border=1>
+    <tr>
+        <th>Nom</th><th>N° d'ordre</th>
+        <th>Téléphone</th>
+        <th>Spécialités</th>
+    </tr>
+    {%for d in doctors%}
+    <tr>
+        {% comment %} <td>{{d.username}}</td> {% endcomment %}
+        <td><a href="{% url 'det_Med' d.pk %}">{{d}}</a></td>
+        <td>{{d.license_number}}</td>
+        <td>{{d.phone}}</td>
+        <td>{%for spec in d.specialities.all%}
+            {{spec.name}}
+            {%empty%} Aucune Spécialité
+            {%endfor%}
+        </td>
+    </tr>
+    {%endfor%}
+</table>

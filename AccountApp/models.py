@@ -33,6 +33,9 @@ class Doctor(User):
 #         raise ValidationError(
 #             "La date doit être antérieur à la date d'aujourd'hui"
 #         )
+    class Meta:
+        # verbose_name="doctor"
+        verbose_name_plural="doctor"
 class Patient(User):
     national_id=models.CharField(
         'CIN',max_length=8,
@@ -48,3 +51,5 @@ class Patient(User):
             raise ValidationError(
             {"birth":"La date doit être >= date sys"}
         )
+    class Meta:
+        verbose_name="patient"

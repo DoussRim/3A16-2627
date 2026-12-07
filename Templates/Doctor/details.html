@@ -1,0 +1,25 @@
+<h1>Dr {{d}}
+    <ul class="list-unstyled">
+    <li><strong>N° d'ordre :</strong> {{ d.license_number }}</li>
+    <li><strong>Téléphone :</strong> {{ d.phone }}</li>
+    <li><strong>Email :</strong> {{ d.email|default:"non renseigné" }}</li>{# Filtre default si email vide #}
+    <li><strong>Spécialités :</strong>
+        {% for specialty in d.specialties.all %}{# Boucle sur la relation ManyToMany #}
+            <span class="badge text-bg-primary">{{ specialty.name }}</span>
+        {% empty %}
+            aucune
+        {% endfor %}
+    </li>
+</ul>
+<h2 class="h4 mt-4">Rendez-vous</h2>
+<ul>
+    {% for rdv in app %}{# Rendez-vous du médecin #}
+        <li>{{ rdv.appointment_date|date:"d/m/Y H:i" }} - {{ rdv.patient }} ({{ rdv.get_status_display }})</li>{# Filtre date #}
+        <li><a href="{% url 'Del' rdv.pk %}">Delete</a></li>
+        <li><a href="{% url 'Up' rdv.pk %}">Update</a></li>
+    {% empty %}
+        <li class="text-muted">Aucun rendez-vous.</li>
+    {% endfor %}
+</ul>
+
+
